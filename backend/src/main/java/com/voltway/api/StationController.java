@@ -1,0 +1,9 @@
+package com.voltway.api;
+import com.voltway.station.*; import org.springframework.web.bind.annotation.*; import java.util.*;
+@RestController @RequestMapping("/api/v1/stations")
+public class StationController {
+    private final StationRepository stations; private final ChargerRepository chargers;
+    public StationController(StationRepository stations, ChargerRepository chargers){this.stations=stations;this.chargers=chargers;}
+    @GetMapping public List<Map<String,Object>> list(){return stations.findAll().stream().map(s -> Map.of("id",s.getId(),"name",s.getName(),"address",s.getAddress(),"latitude",s.getLatitude(),"longitude",s.getLongitude(),"status",s.getStatus(),"pricePerKwh",s.getPricePerKwh(),"demoData",s.isDemoData(),"chargers",chargers.findByStationId(s.getId()).size())).toList();}
+}
+

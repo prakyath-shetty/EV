@@ -1,0 +1,2 @@
+package com.voltway.station;
+public enum IntegrationType { OCPP, EV_TELEMETRY, SMART_METER, CHARGING_MANAGEMENT, ENERGY_MANAGEMENT, MAPS, ROUTING, PAYMENT, EMAIL, AI, WEATHER }

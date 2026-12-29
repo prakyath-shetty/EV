@@ -1,0 +1,20 @@
+# VOLTWAY Development Progress
+
+## 2026-12-29
+
+- Inspected workspace: no existing implementation or commits were present.
+- Added Spring Boot/Java 21 backend baseline with Flyway schema, station/charger entities, deterministic route planning, and transaction-safe reservations.
+- Added visible demo/provider boundary handling; no device access or automatic hardware connection is performed.
+- Added Vite/React responsive console with charging network, route intelligence, and honest data-mode labels.
+- Added Dockerfiles, environment template, repository documentation, and CI-ready project layout.
+- Added the eight requested living documents.
+- Added software-only virtual charger registration, assignment/unassignment, configuration, integration profiles, and simulated activity log APIs.
+- Added explicit integration adapter boundary with a safe unconnected default; profile assignment cannot initiate device connections.
+- `docker compose config` passes.
+- Frontend package JSON parses; npm dependency installation/build is blocked by the current package-registry environment.
+- Maven compile/test remains pending because Maven is not installed; no unexecuted check is marked as passed.
+
+## Next implementation slice
+
+Add authenticated user/vehicle aggregates, charging-session simulation with WebSocket updates, payment demo provider, station-owner/admin read models, and focused tests. Each slice should update the feature matrix and testing report.
+

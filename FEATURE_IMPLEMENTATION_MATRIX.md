@@ -1,0 +1,26 @@
+# VOLTWAY Feature Implementation Matrix
+
+Status values: `COMPLETE`, `PARTIALLY COMPLETE`, `SIMULATED`, `REQUIRES API CREDENTIALS`, `REQUIRES HARDWARE`, `NOT IMPLEMENTED`.
+
+| Feature | Module | Status | Backend | Frontend | Database | Tests | External dependency / limitation |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Station discovery | Network | PARTIALLY COMPLETE | Station API + seed data | Map-style network view/list | stations, chargers | Pending | Demo coordinates; map tiles/provider not connected |
+| Route energy calculation | Route | PARTIALLY COMPLETE | Haversine, reserve, cost, stop ranking | Working calculate flow + fallback | None yet | Pending | No traffic/road geometry provider |
+| EV vehicle profiles | Vehicle | NOT IMPLEMENTED | — | — | — | — | Next slice |
+| Battery intelligence | Battery | PARTIALLY COMPLETE | Deterministic route energy math | Battery-aware route form | — | Pending | No live vehicle telemetry |
+| Charging reservation overlap protection | Booking | PARTIALLY COMPLETE | Transaction, row lock, overlap query, idempotency | UI route exists; booking UI pending | bookings + constraints | Pending | Requires integration tests |
+| Charging session lifecycle | Charging | SIMULATED | Not yet added | Not yet added | — | — | Simulator/OCPP boundary required |
+| Virtual charger registration/assignment/configuration | Virtual device | PARTIALLY COMPLETE | CRUD-style management API, profile assignment, activity logs | Management API available; dedicated UI pending | V2 virtual fields, profiles, logs | Pending | Simulated health; no physical device access |
+| OCPP/hardware control | Integration | REQUIRES HARDWARE | Safe unconnected adapter boundary | Profile configuration UI pending | Integration profiles | Pending | No device is accessed or connected; adapter unverified |
+| Payments/invoices/refunds | Billing | REQUIRES API CREDENTIALS | Not yet added | Not yet added | — | — | Gateway credentials and webhook signing required |
+| Authentication/RBAC | Security | PARTIALLY COMPLETE | Local Basic auth + BCrypt | Console shell | — | Pending | Production JWT/refresh flow required |
+| AI assistant | Assistant | SIMULATED | Not yet added | — | — | — | Rule-based provider planned; no imaginary route answers |
+| Station owner dashboard | Operator | NOT IMPLEMENTED | — | — | — | — | Next product slice |
+| Admin dashboard/audit | Admin | NOT IMPLEMENTED | — | — | — | — | Next product slice |
+| WebSocket real-time updates | Realtime | NOT IMPLEMENTED | Dependency declared only | — | — | — | Requires event/session model |
+| Docker development stack | DevOps | PARTIALLY COMPLETE | Backend image definition | Frontend image definition | Postgres/Redis planned in compose | Pending | Runtime not executed |
+| API reference | Docs | PARTIALLY COMPLETE | OpenAPI dependency + endpoint doc | — | — | — | Generated UI requires backend run |
+| Accessibility/reduced motion | UX | PARTIALLY COMPLETE | — | Labels, responsive layout, reduced motion CSS | — | Pending | Automated a11y audit required |
+
+The matrix is intentionally conservative. A UI placeholder is not recorded as a complete business feature.
+
