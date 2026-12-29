@@ -5,8 +5,8 @@ Status values: `COMPLETE`, `PARTIALLY COMPLETE`, `SIMULATED`, `REQUIRES API CRED
 | Feature | Module | Status | Backend | Frontend | Database | Tests | External dependency / limitation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Station discovery | Network | PARTIALLY COMPLETE | Station API + seed data | Map-style network view/list | stations, chargers | Pending | Demo coordinates; map tiles/provider not connected |
-| Route energy calculation | Route | PARTIALLY COMPLETE | Haversine, reserve, cost, stop ranking | Working calculate flow + fallback | None yet | Pending | No traffic/road geometry provider |
-| EV vehicle profiles | Vehicle | NOT IMPLEMENTED | — | — | — | — | Next slice |
+| Route energy calculation | Route | PARTIALLY COMPLETE | Haversine estimate, reserve math, cost, stop ranking | Working calculate flow + fallback | None yet | Existing unit tests need Maven run | Explicit straight-line estimate, not road routing |
+| EV vehicle profiles | Vehicle | PARTIALLY COMPLETE | Owner-scoped CRUD with validation | Garage API ready; dedicated page pending | V3 vehicles migration | Pending | Values are user-entered, not verified specs |
 | Battery intelligence | Battery | PARTIALLY COMPLETE | Deterministic route energy math | Battery-aware route form | — | Pending | No live vehicle telemetry |
 | Charging reservation overlap protection | Booking | PARTIALLY COMPLETE | Transaction, row lock, overlap query, idempotency | UI route exists; booking UI pending | bookings + constraints | Pending | Requires integration tests |
 | Charging session lifecycle | Charging | SIMULATED | Not yet added | Not yet added | — | — | Simulator/OCPP boundary required |

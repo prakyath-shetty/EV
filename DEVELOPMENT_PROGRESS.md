@@ -10,6 +10,8 @@
 - Added the eight requested living documents.
 - Added software-only virtual charger registration, assignment/unassignment, configuration, integration profiles, and simulated activity log APIs.
 - Added explicit integration adapter boundary with a safe unconnected default; profile assignment cannot initiate device connections.
+- Added persisted vehicle garage CRUD with ownership derived from authenticated principal and database field constraints.
+- Corrected route output to identify straight-line distance explicitly and removed the misleading road-distance multiplier.
 - `docker compose config` passes.
 - Frontend package JSON parses; npm dependency installation/build is blocked by the current package-registry environment.
 - Maven compile/test remains pending because Maven is not installed; no unexecuted check is marked as passed.

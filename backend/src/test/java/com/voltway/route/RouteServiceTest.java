@@ -17,6 +17,7 @@ class RouteServiceTest {
         assertTrue(plan.distanceKm() > 300);
         assertTrue(plan.energyRequiredKwh() > 50);
         assertEquals("DEMO_STATION_DATA", plan.dataMode());
+        assertEquals("STRAIGHT_LINE_ESTIMATE", plan.distanceType());
     }
 
     @Test

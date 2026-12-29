@@ -14,7 +14,11 @@ Request:
 {"originLat":12.9784,"originLon":77.6408,"destinationLat":12.9141,"destinationLon":74.856,"batteryKwh":60,"socPercent":35,"reservePercent":15,"consumptionKwhPer100Km":16}
 ```
 
-The response includes route distance, drive minutes, energy requirement, arrival state of charge, estimated cost, charging requirement, explainable stops, and `dataMode`. The current route geometry and traffic are not provider-backed.
+The response includes route distance, drive minutes, energy requirement, arrival state of charge, estimated cost, charging requirement, explainable stops, and `dataMode`. The current route geometry and traffic are not provider-backed. `distanceType` is `STRAIGHT_LINE_ESTIMATE`; it is not road distance or a navigable route. Use a configured routing provider before presenting road distance, drive time, or turn-by-turn guidance as provider-backed.
+
+## `GET /vehicles`, `POST /vehicles`, `PUT /vehicles/{id}`, `DELETE /vehicles/{id}`
+
+Vehicle garage endpoints require authentication. Ownership is derived from the authenticated account name; a caller cannot select another owner's email in the request. Vehicle specification values supplied by the customer are user-entered estimates and are not manufacturer-verified. Fields include manufacturer/model/year, battery capacity, charge power, connector, estimated range, consumption, and favourite status.
 
 ## `POST /bookings`
 
