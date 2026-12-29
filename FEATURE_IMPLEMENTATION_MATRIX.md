@@ -6,7 +6,7 @@ Status values: `COMPLETE`, `PARTIALLY COMPLETE`, `SIMULATED`, `REQUIRES API CRED
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Station discovery | Network | PARTIALLY COMPLETE | Station API + seed data | Map-style network view/list | stations, chargers | Pending | Demo coordinates; map tiles/provider not connected |
 | Route energy calculation | Route | PARTIALLY COMPLETE | Haversine estimate, reserve math, cost, stop ranking | Working calculate flow + fallback | None yet | Existing unit tests need Maven run | Explicit straight-line estimate, not road routing |
-| EV vehicle profiles | Vehicle | PARTIALLY COMPLETE | Owner-scoped CRUD with validation | Garage API ready; dedicated page pending | V3 vehicles migration | Pending | Values are user-entered, not verified specs |
+| EV vehicle profiles | Vehicle | PARTIALLY COMPLETE | Owner-scoped CRUD with validation | Garage listing, add/edit/delete/detail, battery and power data wired to authenticated API | V3/V4 vehicle migrations | 2 H2 repository tests + 1 validation test added; execution blocked by Maven Central certificate trust | Values are user-entered, not verified specs |
 | Battery intelligence | Battery | PARTIALLY COMPLETE | Deterministic route energy math | Battery-aware route form | — | Pending | No live vehicle telemetry |
 | Charging reservation overlap protection | Booking | PARTIALLY COMPLETE | Transaction, row lock, overlap query, idempotency | UI route exists; booking UI pending | bookings + constraints | Pending | Requires integration tests |
 | Charging session lifecycle | Charging | SIMULATED | Not yet added | Not yet added | — | — | Simulator/OCPP boundary required |

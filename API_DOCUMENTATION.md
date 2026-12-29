@@ -19,6 +19,7 @@ The response includes route distance, drive minutes, energy requirement, arrival
 ## `GET /vehicles`, `POST /vehicles`, `PUT /vehicles/{id}`, `DELETE /vehicles/{id}`
 
 Vehicle garage endpoints require authentication. Ownership is derived from the authenticated account name; a caller cannot select another owner's email in the request. Vehicle specification values supplied by the customer are user-entered estimates and are not manufacturer-verified. Fields include manufacturer/model/year, battery capacity, charge power, connector, estimated range, consumption, and favourite status.
+The garage DTO also accepts `nickname`, `registrationLabel`, `currentBatteryPercent`, `maxAcChargingPowerKw`, and `maxDcChargingPowerKw`; defaults are stored by migration V4 for existing rows.
 
 ## `POST /bookings`
 

@@ -2,7 +2,7 @@
 
 ## Implemented schema
 
-`V1__initial_schema.sql` creates `stations`, `chargers`, and `bookings`; `V2__virtual_device_management.sql` adds virtual charger identifiers/health, integration profiles, and activity logs; `V3__vehicle_garage.sql` adds owner-scoped EV records. Schemas use UUID identifiers, foreign keys, UTC timestamps, indexes, and checks for valid numeric ranges and booking intervals.
+`V1__initial_schema.sql` creates `stations`, `chargers`, and `bookings`; `V2__virtual_device_management.sql` adds virtual charger identifiers/health, integration profiles, and activity logs; `V3__vehicle_garage.sql` adds owner-scoped EV records; `V4__vehicle_garage_details.sql` adds nickname, registration label, current battery, and separate AC/DC power. Schemas use UUID identifiers, foreign keys, UTC timestamps, indexes, and checks for valid numeric ranges and booking intervals.
 
 | Table | Important fields | Relationship |
 | --- | --- | --- |

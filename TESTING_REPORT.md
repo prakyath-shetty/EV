@@ -22,6 +22,8 @@ Apache Maven 3.9.11 runs from the project-local `.tools` directory using Java's 
 | `test` | PASS | 2 tests, 0 failures/errors after removing Mockito reliance |
 | `verify` | BLOCKED | JAR packaging plugin could not resolve descriptors for `file-management:3.1.0`, `maven-archiver:3.6.2`, and `plexus-archiver:4.9.2`; retry with escalation produced the same result |
 
+After adding the H2 based vehicle repository tests, a new local `clean compile` attempt was blocked before compilation because the H2 test dependency descriptor could not be resolved (`PKIX path building failed`; a later retry reported DNS resolution failure). The previous production compilation and two route tests passed before the H2 test dependency was introduced. The expanded test suite has not run in this environment.
+
 Maven Central certificate validation was not disabled. The remaining verify failure is in packaging dependency resolution, not Java compilation or the executed tests.
 
 ## Required automated tests next
