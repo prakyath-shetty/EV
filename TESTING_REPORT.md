@@ -14,7 +14,15 @@
 
 ## Maven follow-up
 
-Apache Maven 3.9.11 was downloaded into the project-local `.tools` directory and launched through its Java classworlds entry point. Java is Microsoft OpenJDK 25.0.5. The required compile lifecycle did not reach source compilation: Maven Central resolution failed with `PKIX path building failed` for the Spring Boot parent POM. The sandbox retry also first reported DNS resolution failure. Maven itself starts, but `clean compile`, `test`, and `verify` have not passed. Certificate validation was not disabled.
+Apache Maven 3.9.11 runs from the project-local `.tools` directory using Java's classworlds entry point. Java is Microsoft OpenJDK 25.0.5. The first dependency attempt failed on DNS/certificate validation; dependency downloads later completed sufficiently to compile and run tests. Mockito self-attachment failed on this JDK, so the route unit tests were changed to inject a station list supplier and no longer use Mockito.
+
+| Command | Result | Evidence |
+| --- | --- | --- |
+| `clean compile` | PASS | 33 production source files compiled with Java release 21 |
+| `test` | PASS | 2 tests, 0 failures/errors after removing Mockito reliance |
+| `verify` | BLOCKED | JAR packaging plugin could not resolve descriptors for `file-management:3.1.0`, `maven-archiver:3.6.2`, and `plexus-archiver:4.9.2`; retry with escalation produced the same result |
+
+Maven Central certificate validation was not disabled. The remaining verify failure is in packaging dependency resolution, not Java compilation or the executed tests.
 
 ## Required automated tests next
 

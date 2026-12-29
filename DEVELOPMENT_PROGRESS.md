@@ -12,7 +12,7 @@
 - Added explicit integration adapter boundary with a safe unconnected default; profile assignment cannot initiate device connections.
 - Added persisted vehicle garage CRUD with ownership derived from authenticated principal and database field constraints.
 - Corrected route output to identify straight-line distance explicitly and removed the misleading road-distance multiplier.
-- Installed project-local Maven 3.9.11 and confirmed it launches. Backend compilation is currently blocked at Maven Central dependency resolution by DNS/certificate trust errors; compile, test, and verify remain unpassed.
+- Installed project-local Maven 3.9.11 and confirmed it launches. `clean compile` passed; `test` passed (2 tests) after removing Mockito's JDK self-attach dependency. `verify` remains blocked because the Maven JAR plugin cannot resolve three artifact descriptors from Maven Central.
 - `docker compose config` passes.
 - Frontend package JSON parses; npm dependency installation/build is blocked by the current package-registry environment.
 - Maven compile/test remains pending because Maven is not installed; no unexecuted check is marked as passed.
