@@ -2,11 +2,13 @@ package com.voltway.route;
 
 import com.voltway.station.*; import org.springframework.stereotype.Service;
 import java.util.*;
+import java.util.function.Supplier;
 
 @Service
 public class RouteService {
-    private final StationRepository stations;
-    public RouteService(StationRepository stations){this.stations=stations;}
+    private final Supplier<List<Station>> stationSource;
+    public RouteService(StationRepository stations){this(stations::findAll);}
+    public RouteService(Supplier<List<Station>> stationSource){this.stationSource=stationSource;}
     public RoutePlan plan(RouteRequest r) {
         double d = haversine(r.originLat(),r.originLon(),r.destinationLat(),r.destinationLon());
         double energy = d * r.consumptionKwhPer100Km() / 100.0;
@@ -14,7 +16,7 @@ public class RouteService {
         double reserve = r.batteryKwh() * r.reservePercent()/100.0;
         double arrival = Math.max(0, (available-energy)/r.batteryKwh()*100.0);
         boolean needs = available-energy < reserve;
-        var stops = stations.findAll().stream().filter(s -> s.getStatus()!=StationStatus.OFFLINE)
+        var stops = stationSource.get().stream().filter(s -> s.getStatus()!=StationStatus.OFFLINE)
             .sorted(Comparator.comparingDouble(s -> distanceToLine(r, s.getLatitude().doubleValue(), s.getLongitude().doubleValue())))
             .limit(needs ? 3 : 1)
             .map(s -> new RoutePlan.Stop(s.getName(), haversine(r.originLat(),r.originLon(),s.getLatitude().doubleValue(),s.getLongitude().doubleValue()),
