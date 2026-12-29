@@ -12,6 +12,10 @@
 | npm install/build | BLOCKED | Dependency installation could not complete in the current environment |
 | Container smoke test | NOT RUN | Docker runtime was not invoked |
 
+## Maven follow-up
+
+Apache Maven 3.9.11 was downloaded into the project-local `.tools` directory and launched through its Java classworlds entry point. Java is Microsoft OpenJDK 25.0.5. The required compile lifecycle did not reach source compilation: Maven Central resolution failed with `PKIX path building failed` for the Spring Boot parent POM. The sandbox retry also first reported DNS resolution failure. Maven itself starts, but `clean compile`, `test`, and `verify` have not passed. Certificate validation was not disabled.
+
 ## Required automated tests next
 
 1. Unit-test Haversine calculations, reserve math, and stop ranking.
