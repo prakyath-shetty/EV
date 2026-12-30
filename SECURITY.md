@@ -15,6 +15,10 @@
 
 The local baseline includes `demo@voltway.local` and `admin@voltway.local`, both with the temporary password `change-me`. These are development-only accounts. Do not use them in any shared environment.
 
+## Persistent-account and JWT transition
+
+Current authentication is prototype-only: in-memory Basic users do not provide registration, durable account records, refresh-token rotation, account lifecycle, or production session management. The intended transition is to add a `users` table and Flyway migration, store BCrypt password hashes, implement registration/login/password change with validation and rate limits, issue short-lived signed access tokens plus hashed/rotating refresh tokens, revoke tokens on logout/deactivation, and replace `UserDetailsService` with a database-backed implementation. Add role/ownership integration tests before moving the garage off Basic auth. Keep existing owner scoping based on the authenticated principal and never accept owner IDs from request bodies.
+
 ## Device and provider safety
 
 No code in this repository accesses real hardware, enumerates local devices, opens Bluetooth/USB connections, or attempts operator authentication. OCPP and vehicle telemetry must be implemented as consented, configured adapters with scoped credentials and health checks. A simulated session must always be labeled simulated.

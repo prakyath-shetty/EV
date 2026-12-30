@@ -12,8 +12,8 @@
 - Added explicit integration adapter boundary with a safe unconnected default; profile assignment cannot initiate device connections.
 - Added persisted vehicle garage CRUD with ownership derived from authenticated principal and database field constraints.
 - Corrected route output to identify straight-line distance explicitly and removed the misleading road-distance multiplier.
-- Installed project-local Maven 3.9.11 and confirmed it launches. `clean compile` passed; `test` passed (2 tests) after removing Mockito's JDK self-attach dependency. `verify` remains blocked because the Maven JAR plugin cannot resolve three artifact descriptors from Maven Central.
-- Added vehicle garage details migration V4, authenticated garage UI/API wiring, route selection from garage data, and H2 persistence tests for CRUD and owner isolation. Maven Central certificate validation currently blocks H2 dependency resolution locally, so these new tests have not executed.
+- Installed project-local Maven 3.9.11 and confirmed it launches. Expanded test run compiled 33 production sources and 3 test sources and passed 4 tests. `verify` remains blocked because Maven Central certificate/DNS failures prevent resolving three Maven JAR plugin artifact descriptors.
+- Added vehicle garage details migration V4, authenticated garage UI/API wiring, route selection from garage data, dependency-free vehicle CRUD/ownership service tests, and DTO validation coverage.
 - Implemented the garage as a responsive account-scoped UI with add/edit/delete confirmation, details, battery and power specifications, empty/error/success states. Added cross-origin support for the Vite local origin.
 - `docker compose config` passes.
 - Frontend package JSON parses; npm dependency installation/build is blocked by the current package-registry environment.

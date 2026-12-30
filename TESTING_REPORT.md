@@ -22,7 +22,11 @@ Apache Maven 3.9.11 runs from the project-local `.tools` directory using Java's 
 | `test` | PASS | 2 tests, 0 failures/errors after removing Mockito reliance |
 | `verify` | BLOCKED | JAR packaging plugin could not resolve descriptors for `file-management:3.1.0`, `maven-archiver:3.6.2`, and `plexus-archiver:4.9.2`; retry with escalation produced the same result |
 
-After adding the H2 based vehicle repository tests, a new local `clean compile` attempt was blocked before compilation because the H2 test dependency descriptor could not be resolved (`PKIX path building failed`; a later retry reported DNS resolution failure). The previous production compilation and two route tests passed before the H2 test dependency was introduced. The expanded test suite has not run in this environment.
+The H2 dependency was removed because Maven Central trust/DNS failures made it an avoidable local blocker. Replaced it with a dependency-free in-memory repository test. Latest `test` run compiled all 33 production sources and 3 test source files, then passed 4 tests (2 route, 1 vehicle service CRUD/ownership, 1 DTO validation). `clean test` first hit a Windows lock while deleting `backend/target`; a subsequent non-clean `test` completed successfully.
+
+`verify` remains blocked at JAR packaging. Maven Central `.lastUpdated` records show `certificate_unknown` / `PKIX path building failed` for the three packaging POMs; attempts can also fail earlier with DNS `No such host is known`. Maven settings.xml was not present in the user Maven directory. Windows-ROOT trust did not resolve the repository failures.
+
+Frontend production build remains unverified: npm install attempts did not complete in this environment, and `node_modules` is not available.
 
 Maven Central certificate validation was not disabled. The remaining verify failure is in packaging dependency resolution, not Java compilation or the executed tests.
 
