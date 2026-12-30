@@ -28,7 +28,8 @@ Provider ports: maps, routing, payments, AI, OCPP
 - `api`: versioned REST controllers with validation and consistent error responses.
 - `config`: explicit local seed data and local-only basic-auth users.
 - `frontend`: premium responsive console with visible data-mode badges and a graceful offline demo fallback.
-- `vehicle`: authenticated garage CRUD with account ownership derived from the principal; the frontend currently uses Basic-auth demo sign-in while durable accounts/JWT remain a planned transition.
+- `vehicle`: authenticated garage CRUD with account ownership derived from the principal; persistent account/JWT authentication is implemented.
+- `booking`: authenticated reservations derive the customer from the Bearer principal, lock the virtual charger while checking overlap, support idempotent retries, and retain cancellation status.
 
 ## Integration policy
 

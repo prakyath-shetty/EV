@@ -12,14 +12,21 @@ public class BookingService {
     @Transactional
     public Booking create(UUID chargerId, String email, Instant start, Instant end, String key) {
         if (!end.isAfter(start)) throw new IllegalArgumentException("end must be after start");
-        var existing = bookings.findByIdempotencyKey(key); if (existing.isPresent()) return existing.get();
+        var existing = bookings.findByIdempotencyKey(key);
+        if (existing.isPresent()) {
+            var booking=existing.get();
+            if(!booking.getCustomerEmail().equalsIgnoreCase(email) || !booking.getCharger().getId().equals(chargerId) || !booking.getStartsAt().equals(start) || !booking.getEndsAt().equals(end))
+                throw new IllegalStateException("idempotency key was already used for a different booking");
+            return booking;
+        }
+        if (start.isBefore(Instant.now())) throw new IllegalArgumentException("booking must start in the future");
         var charger = chargers.findForUpdate(chargerId).orElseThrow(() -> new NoSuchElementException("charger not found"));
         if (charger.getStatus() != ChargerStatus.AVAILABLE) throw new IllegalStateException("charger is not available");
         if (bookings.existsByChargerIdAndStatusAndStartsAtLessThanAndEndsAtGreaterThan(chargerId, BookingStatus.CONFIRMED, end, start))
             throw new IllegalStateException("charger is already reserved for the requested interval");
         return bookings.save(new Booking(charger, email, start, end, key));
     }
-    @Transactional public void cancel(UUID id) { var b=bookings.findById(id).orElseThrow(); bookings.delete(b); }
+    @Transactional public void cancel(UUID id,String email) { var b=bookings.findByIdAndCustomerEmail(id,email).orElseThrow(()->new NoSuchElementException("booking not found")); b.cancel(); }
     public List<Booking> byCustomer(String email){return bookings.findByCustomerEmailOrderByStartsAtDesc(email);}
 }
 

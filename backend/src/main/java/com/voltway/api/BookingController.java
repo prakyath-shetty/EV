@@ -3,9 +3,10 @@ import com.voltway.booking.*; import jakarta.validation.Valid; import jakarta.va
 @RestController @RequestMapping("/api/v1/bookings")
 public class BookingController {
     private final BookingService service; public BookingController(BookingService service){this.service=service;}
-    public record CreateBooking(@NotNull UUID chargerId,@Email @NotBlank String customerEmail,@NotNull Instant startsAt,@NotNull Instant endsAt,@NotBlank String idempotencyKey){}
-    @PostMapping public Map<String,Object> create(@Valid @RequestBody CreateBooking r){var b=service.create(r.chargerId(),r.customerEmail(),r.startsAt(),r.endsAt(),r.idempotencyKey());return Map.of("id",b.getId(),"status",b.getStatus(),"chargerId",b.getCharger().getId(),"startsAt",b.getStartsAt(),"endsAt",b.getEndsAt());}
-    @GetMapping public List<Map<String,Object>> list(@RequestParam @Email String email){return service.byCustomer(email).stream().map(b->Map.<String,Object>of("id",b.getId(),"status",b.getStatus(),"startsAt",b.getStartsAt(),"endsAt",b.getEndsAt(),"chargerId",b.getCharger().getId())).toList();}
-    @DeleteMapping("/{id}") @ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT) public void cancel(@PathVariable UUID id){service.cancel(id);}
+    public record CreateBooking(@NotNull UUID chargerId,@NotNull Instant startsAt,@NotNull Instant endsAt,@NotBlank @Size(max=120) String idempotencyKey){}
+    @PostMapping public Map<String,Object> create(@Valid @RequestBody CreateBooking r,java.security.Principal principal){var b=service.create(r.chargerId(),principal.getName(),r.startsAt(),r.endsAt(),r.idempotencyKey());return view(b);}
+    @GetMapping public List<Map<String,Object>> list(java.security.Principal principal){return service.byCustomer(principal.getName()).stream().map(BookingController::view).toList();}
+    @DeleteMapping("/{id}") @ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT) public void cancel(@PathVariable UUID id,java.security.Principal principal){service.cancel(id,principal.getName());}
+    private static Map<String,Object> view(Booking b){return Map.of("id",b.getId(),"status",b.getStatus(),"chargerId",b.getCharger().getId(),"startsAt",b.getStartsAt(),"endsAt",b.getEndsAt());}
 }
 

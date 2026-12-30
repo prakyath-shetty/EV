@@ -5,8 +5,9 @@ VOLTWAY is a commercial-style EV charging and journey-management platform baseli
 - Station search and route planning work with seeded demonstration data when provider credentials are absent.
 - Reservations are enforced transactionally in the backend and reject overlapping charger bookings.
 - Station operators can manage virtual charger records, assignments, connector/power/status settings, integration profiles, and simulated activity history through the authenticated API.
+- Customers can reserve an available virtual charger, view their own reservations, and cancel them; identity comes from the account token and reservations do not initiate charging.
 - Charging sessions are simulation-only until an OCPP-compatible operator integration is configured and tested.
-- Payments use a demo provider until a gateway is configured; card data is never stored.
+- Payments, invoices, and refunds are not implemented; no card data is accepted or stored.
 - The assistant is rule-based by default and delegates important calculations to backend services.
 
 ## Repository layout

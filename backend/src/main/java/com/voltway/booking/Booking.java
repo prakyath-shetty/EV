@@ -19,7 +19,8 @@ public class Booking {
     public Booking(Charger charger, String email, Instant startsAt, Instant endsAt, String key) {
         this.charger=charger; this.customerEmail=email; this.startsAt=startsAt; this.endsAt=endsAt; this.status=BookingStatus.CONFIRMED; this.idempotencyKey=key;
     }
+    public void cancel() { if(status!=BookingStatus.CONFIRMED) throw new IllegalStateException("booking is not active"); status=BookingStatus.CANCELLED; }
     public UUID getId(){return id;} public Charger getCharger(){return charger;} public String getCustomerEmail(){return customerEmail;}
-    public Instant getStartsAt(){return startsAt;} public Instant getEndsAt(){return endsAt;} public BookingStatus getStatus(){return status;}
+    public Instant getStartsAt(){return startsAt;} public Instant getEndsAt(){return endsAt;} public BookingStatus getStatus(){return status;} public String getIdempotencyKey(){return idempotencyKey;}
 }
 

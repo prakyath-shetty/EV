@@ -1,44 +1,48 @@
 # VOLTWAY Testing Report
 
-## Current evidence
+## Verified results
 
-| Area | Result | Evidence |
+| Check | Result | Evidence |
 | --- | --- | --- |
-| Repository inspection | PASS | Empty repository confirmed before implementation |
-| Docker Compose configuration | PASS | `docker compose config` completed successfully |
-| Frontend source | REVIEWED | Vite/React source and responsive CSS added |
-| Backend source | REVIEWED | Spring Boot services, validation, locking, and migrations added |
-| Maven compile/test | PASS | Latest `test` run compiled 42 production sources and passed all 6 tests |
-| npm install/build | BLOCKED | Dependency installation could not complete in the current environment |
-| Container smoke test | NOT RUN | Docker runtime was not invoked |
+| Backend clean compile | BLOCKED ON LATEST RUN | Maven clean could not delete the locked `backend/target/test-classes/com/voltway/vehicle` directory; the following test run recompiled production and test sources successfully |
+| Backend tests | PASS | Latest `mvn test`: 8 tests passed, 0 failures, 0 errors |
+| Backend verify/package | PASS | Latest `mvn verify` completed, ran all 8 tests, and created the Spring Boot executable JAR |
+| Frontend dependency install | PASS | `npm install` installed 26 packages using Node's system CA store |
+| Frontend production build | PASS | `npm run build`: TypeScript check and Vite production bundle completed |
+| Docker Compose validation | PASS | `docker compose config` completed successfully |
+| Container runtime smoke test | NOT RUN | Docker services were not started |
+| Browser end-to-end flows | NOT RUN | No automated browser flow was run |
 
-## Maven follow-up
+## Backend test coverage
 
-Apache Maven 3.9.11 runs from the project-local `.tools` directory using Java's classworlds entry point. Java is Microsoft OpenJDK 25.0.5. The first dependency attempt failed on DNS/certificate validation; dependency downloads later completed sufficiently to compile and run tests. Mockito self-attachment failed on this JDK, so the route unit tests were changed to inject a station list supplier and no longer use Mockito.
+The latest eight passing tests cover auth registration/login/refresh rotation/revocation at service level, JWT token behavior, route planning, vehicle service CRUD and ownership checks, vehicle request validation, and booking idempotency/overlap/owner-cancellation behavior. These are service/unit tests; database-backed Flyway and concurrent transaction tests remain outstanding.
 
-| Command | Result | Evidence |
-| --- | --- | --- |
-| `clean compile` | BLOCKED ON LATEST RUN | Windows could not delete a locked `backend/target/test-classes/com/voltway/vehicle` directory; subsequent `test` compiled all production sources successfully |
-| `test` | PASS | 6 tests, 0 failures/errors: token, route, vehicle service ownership/CRUD, DTO validation |
-| `verify` | BLOCKED | JAR packaging plugin could not resolve descriptors for `file-management:3.1.0`, `maven-archiver:3.6.2`, and `plexus-archiver:4.9.2`; retry with escalation produced the same result |
+## Dependency resolution notes
 
-The H2 dependency was removed because Maven Central trust/DNS failures made it an avoidable local blocker. Replaced it with a dependency-free in-memory repository test. Latest `test` run compiled all 33 production sources and 3 test source files, then passed 4 tests (2 route, 1 vehicle service CRUD/ownership, 1 DTO validation). `clean test` first hit a Windows lock while deleting `backend/target`; a subsequent non-clean `test` completed successfully.
+The repository itself was not missing a Maven repository configuration. Maven Central DNS and TCP connectivity worked, but the Microsoft OpenJDK trust configuration rejected Maven Central's certificate chain (`PKIX path building failed` / `certificate_unknown`) for packaging plugin dependencies. Using Java's Windows root certificate store resolved this while preserving certificate validation:
 
-`verify` remains blocked at JAR packaging. Maven Central `.lastUpdated` records show `certificate_unknown` / `PKIX path building failed` for the three packaging POMs; attempts can also fail earlier with DNS `No such host is known`. Maven settings.xml was not present in the user Maven directory. Windows-ROOT trust did not resolve the repository failures.
+```powershell
+$env:MAVEN_OPTS = '-Djavax.net.ssl.trustStoreType=Windows-ROOT'
+```
 
-Latest backend `test` run passed 7 tests: 1 auth-service registration/login/refresh-rotation/revocation test, 2 JWT token tests, 2 route tests, 1 vehicle service CRUD/ownership test, and 1 DTO validation test. Compilation included 42 production sources and 5 test sources.
+The project-local Maven launcher was then used for `clean compile`, `test`, and `verify`. No TLS validation was disabled and no JAR was fetched from an untrusted source.
 
-Frontend production build remains unverified: npm registry DNS lookup returned `ENOTFOUND registry.npmjs.org`; an escalated npm install attempt produced no package completion and was stopped. `node_modules` is unavailable.
+The npm registry resolved normally. Node's default CA configuration rejected the registry certificate with `UNABLE_TO_VERIFY_LEAF_SIGNATURE`; enabling Node's system CA store resolved installation:
 
-Maven Central certificate validation was not disabled. The remaining verify failure is in packaging dependency resolution, not Java compilation or the executed tests.
+```powershell
+$env:NODE_OPTIONS = '--use-system-ca'
+npm install
+npm run build
+```
 
-## Required automated tests next
+The frontend build initially found two TypeScript nullability errors in token refresh/session assignment. Those were fixed and the production build passed afterward.
 
-1. Integration-test Flyway, account registration/login/refresh rotation, station seeding, and booking overlap rejection.
-2. Run a concurrency test with two transactions attempting the same charger interval.
-3. Test idempotent booking retries return the original booking.
-4. Add frontend component tests for loading, auth, backend mode, errors, and reduced motion.
-5. Add Playwright flows for registration, garage CRUD, route planning, and booking rejection/success.
+## Remaining verification work
 
-This document does not claim passing tests that could not be executed in the available environment.
+1. Rerun clean compile after the Windows target-directory lock clears; non-clean test and verify already recompiled and passed.
+2. Add database-backed integration tests for Flyway and account lifecycle.
+3. Add concurrent database booking overlap and idempotency tests.
+4. Run browser-based registration, garage CRUD, route planning, and booking flows.
+5. Start the complete deployment stack and run a container smoke test.
 
+This report records only checks that were executed successfully. It does not claim that VOLTWAY is production-ready.

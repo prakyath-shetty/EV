@@ -32,15 +32,19 @@ The garage DTO also accepts `nickname`, `registrationLabel`, `currentBatteryPerc
 
 ## `POST /bookings`
 
-Request fields: `chargerId`, `customerEmail`, `startsAt`, `endsAt`, and a client-generated `idempotencyKey`. The endpoint returns `409` on invalid/overlapping reservations and `404` for an unknown charger. It never trusts a client-provided price or availability value.
+Requires Bearer authentication. Request fields: `chargerId`, `startsAt`, `endsAt`, and a client-generated `idempotencyKey`; customer identity is always derived from the access token. The endpoint returns `409` for invalid/overlapping reservations, past start times, or a reused key whose booking details differ, and `404` for an unknown charger. Repeating the same request with the same key returns the original reservation. It never trusts a client-provided price or availability value.
 
-## `GET /bookings?email=...`
+## `GET /bookings`
 
-Returns bookings for a customer. This endpoint is intentionally protected in the local API with HTTP Basic authentication; production must use the planned JWT/refresh-token flow and resource ownership checks.
+Requires Bearer authentication and returns only the signed-in account's bookings. No email query parameter is accepted.
 
 ## `DELETE /bookings/{id}`
 
-Cancels/removes a booking in the baseline. Production should retain an immutable cancellation event and enforce owner/admin authorization.
+Requires Bearer authentication. Only the booking owner can cancel it; cancellation changes status to `CANCELLED` and retains the record for history. Unknown and other-account booking IDs both return `404`.
+
+## `GET /stations`
+
+Each station includes `chargerOptions` with virtual charger IDs, connector types, power and status. Seeded records are marked `demoData`; demo reservations are database-backed software reservations and do not trigger charging hardware.
 
 OpenAPI UI is generated at `/swagger-ui.html` when the backend is running.
 

@@ -10,6 +10,7 @@
 - Booking retries use server-side idempotency keys.
 - Prices and availability are read from server-side station/charger data.
 - JWT access-token verification and refresh-token rotation are implemented; distributed rate limiting, webhook verification, and audit persistence remain open work.
+- Booking customer identity is derived from the Bearer principal. Listing and cancellation are account-scoped; cancellation is retained as a status change. Idempotency keys cannot be replayed across accounts or with different booking details.
 
 ## Local accounts
 
