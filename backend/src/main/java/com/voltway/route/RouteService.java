@@ -3,11 +3,12 @@ package com.voltway.route;
 import com.voltway.station.*; import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.function.Supplier;
+import org.springframework.beans.factory.annotation.Autowired;
 
 @Service
 public class RouteService {
     private final Supplier<List<Station>> stationSource;
-    public RouteService(StationRepository stations){this(stations::findAll);}
+    @Autowired public RouteService(StationRepository stations){this(stations::findAll);}
     public RouteService(Supplier<List<Station>> stationSource){this.stationSource=stationSource;}
     public RoutePlan plan(RouteRequest r) {
         double d = haversine(r.originLat(),r.originLon(),r.destinationLat(),r.destinationLon());

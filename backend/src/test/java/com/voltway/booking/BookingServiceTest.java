@@ -17,12 +17,13 @@ class BookingServiceTest {
             case "findByIdempotencyKey" -> records.stream().filter(b->b.getIdempotencyKey().equals(args[0])).findFirst();
             case "existsByChargerIdAndStatusAndStartsAtLessThanAndEndsAtGreaterThan" -> records.stream().anyMatch(b->b.getCharger().getId().equals(args[0])&&b.getStatus()==args[1]&&b.getStartsAt().isBefore((Instant)args[2])&&b.getEndsAt().isAfter((Instant)args[3]));
             case "save" -> {Booking b=(Booking)args[0];setId(b,UUID.randomUUID());records.add(b);yield b;}
-            case "findByIdAndCustomerEmail" -> records.stream().filter(b->b.getId().equals(args[0])&&b.getCustomerEmail().equals(args[1])).findFirst();
+            case "findByIdAndCustomerEmail", "findForUpdateByIdAndCustomerEmail" -> records.stream().filter(b->b.getId().equals(args[0])&&b.getCustomerEmail().equals(args[1])).findFirst();
             case "findByCustomerEmailOrderByStartsAtDesc" -> records.stream().filter(b->b.getCustomerEmail().equals(args[0])).toList();
             default -> throw new UnsupportedOperationException(method.getName());
         });
         ChargerRepository chargers=(ChargerRepository)Proxy.newProxyInstance(getClass().getClassLoader(),new Class<?>[]{ChargerRepository.class},(proxy,method,args)->method.getName().equals("findForUpdate")?Optional.of(charger):throwUnsupported(method));
-        var service=new BookingService(bookings,chargers);
+        BookingIdempotencyGuardRepository guards=(BookingIdempotencyGuardRepository)Proxy.newProxyInstance(getClass().getClassLoader(),new Class<?>[]{BookingIdempotencyGuardRepository.class},(proxy,method,args)->method.getName().equals("acquire")?null:throwUnsupported(method));
+        var service=new BookingService(bookings,chargers,guards);
         var start=Instant.now().plusSeconds(86_400);var end=start.plusSeconds(3600);
         Booking created=service.create(chargerId,"owner@example.com",start,end,"request-1");
         assertSame(created,service.create(chargerId,"owner@example.com",start,end,"request-1"));

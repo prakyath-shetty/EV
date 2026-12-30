@@ -22,6 +22,7 @@ springdoc:
 voltway:
   auth:
     jwt-secret: ${JWT_SECRET:local-only-change-this-secret-32-bytes-min}
+    cookie-secure: ${AUTH_COOKIE_SECURE:true}
   providers:
     map: ${MAP_PROVIDER:demo}
     routing: ${ROUTING_PROVIDER:demo}
