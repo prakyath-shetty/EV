@@ -16,7 +16,7 @@
 - Added vehicle garage details migration V4, authenticated garage UI/API wiring, route selection from garage data, dependency-free vehicle CRUD/ownership service tests, and DTO validation coverage.
 - Implemented the garage as a responsive account-scoped UI with add/edit/delete confirmation, details, battery and power specifications, empty/error/success states. Added cross-origin support for the Vite local origin.
 - Added persistent user accounts with BCrypt passwords, customer registration/login, signed short-lived HS256 access tokens, hashed rotating refresh tokens, logout revocation, Bearer filtering, and an environment-secret guard for non-local profiles. The garage now registers and signs in through these APIs.
-- Latest backend test run passed 6 tests. Frontend package install is blocked by npm registry DNS failure; Maven verify remains blocked by Maven Central trust/DNS failures.
+- Latest backend test run passed 7 tests, including auth registration/login/rotation/revocation service coverage. Frontend package install is blocked by npm registry DNS failure; Maven verify remains blocked by Maven Central trust/DNS failures.
 - `docker compose config` passes.
 - Frontend package JSON parses; npm dependency installation/build is blocked by the current package-registry environment.
 - Maven test is verified; Maven verify and frontend build remain blocked/unverified as recorded in TESTING_REPORT.md.

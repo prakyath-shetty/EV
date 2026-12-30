@@ -17,7 +17,7 @@ Create a customer account through `POST /api/v1/auth/register` or the garage reg
 
 ## Persistent-account and JWT transition
 
-Accounts now persist in `user_accounts` with BCrypt hashes, a role, and enabled state. Login issues a signed 15-minute HS256 access token. Refresh tokens are random, stored only as SHA-256 hashes, rotated under a database row lock, and revocable at logout. Protected APIs accept Bearer tokens; the garage uses registration/login. Non-local profiles reject the development signing secret; set a strong `JWT_SECRET`. Still required before production: account recovery, email verification, rate limiting, secure refresh-token cookie handling, account deactivation endpoints, audit events, and full auth/database integration tests.
+Accounts now persist in `user_accounts` with BCrypt hashes, a role, and enabled state. Login issues a signed 15-minute HS256 access token. Refresh tokens are random, stored only as SHA-256 hashes, rotated under a database row lock, and revocable at logout. Protected APIs accept Bearer tokens; the garage uses registration/login and rotates tokens on 401 while the page remains open. The refresh token currently lives in frontend memory, so reloading requires signing in again. Non-local profiles reject the development signing secret; set a strong `JWT_SECRET`. Still required before production: account recovery, email verification, rate limiting, secure refresh-token cookie handling, account deactivation endpoints, audit events, and full auth/database integration tests.
 
 ## Device and provider safety
 

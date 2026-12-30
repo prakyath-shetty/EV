@@ -26,7 +26,7 @@ The H2 dependency was removed because Maven Central trust/DNS failures made it a
 
 `verify` remains blocked at JAR packaging. Maven Central `.lastUpdated` records show `certificate_unknown` / `PKIX path building failed` for the three packaging POMs; attempts can also fail earlier with DNS `No such host is known`. Maven settings.xml was not present in the user Maven directory. Windows-ROOT trust did not resolve the repository failures.
 
-Latest backend `test` run passed 6 tests: 2 token, 2 route, 1 vehicle service CRUD/ownership, and 1 DTO validation. Compilation included 42 production sources.
+Latest backend `test` run passed 7 tests: 1 auth-service registration/login/refresh-rotation/revocation test, 2 JWT token tests, 2 route tests, 1 vehicle service CRUD/ownership test, and 1 DTO validation test. Compilation included 42 production sources and 5 test sources.
 
 Frontend production build remains unverified: npm registry DNS lookup returned `ENOTFOUND registry.npmjs.org`; an escalated npm install attempt produced no package completion and was stopped. `node_modules` is unavailable.
 
