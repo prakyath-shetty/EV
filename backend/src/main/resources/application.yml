@@ -20,6 +20,8 @@ management:
 springdoc:
   swagger-ui.path: /swagger-ui.html
 voltway:
+  auth:
+    jwt-secret: ${JWT_SECRET:local-only-change-this-secret-32-bytes-min}
   providers:
     map: ${MAP_PROVIDER:demo}
     routing: ${ROUTING_PROVIDER:demo}

@@ -3,21 +3,21 @@
 ## Implemented
 
 - Spring Security is enabled.
-- Passwords for local users are BCrypt-hashed at startup.
+- Registered account passwords are BCrypt-hashed before persistence.
 - Protected booking routes require authentication.
 - Request DTOs use Bean Validation.
 - JPA repositories use parameterized queries.
 - Booking retries use server-side idempotency keys.
 - Prices and availability are read from server-side station/charger data.
-- CORS, CSRF, JWT, refresh-token rotation, rate limiting, webhook verification, and audit persistence remain explicit production work rather than implied completion.
+- JWT access-token verification and refresh-token rotation are implemented; distributed rate limiting, webhook verification, and audit persistence remain open work.
 
-## Local credentials
+## Local accounts
 
-The local baseline includes `demo@voltway.local` and `admin@voltway.local`, both with the temporary password `change-me`. These are development-only accounts. Do not use them in any shared environment.
+Create a customer account through `POST /api/v1/auth/register` or the garage registration form. No built-in shared demo password is provisioned.
 
 ## Persistent-account and JWT transition
 
-Current authentication is prototype-only: in-memory Basic users do not provide registration, durable account records, refresh-token rotation, account lifecycle, or production session management. The intended transition is to add a `users` table and Flyway migration, store BCrypt password hashes, implement registration/login/password change with validation and rate limits, issue short-lived signed access tokens plus hashed/rotating refresh tokens, revoke tokens on logout/deactivation, and replace `UserDetailsService` with a database-backed implementation. Add role/ownership integration tests before moving the garage off Basic auth. Keep existing owner scoping based on the authenticated principal and never accept owner IDs from request bodies.
+Accounts now persist in `user_accounts` with BCrypt hashes, a role, and enabled state. Login issues a signed 15-minute HS256 access token. Refresh tokens are random, stored only as SHA-256 hashes, rotated under a database row lock, and revocable at logout. Protected APIs accept Bearer tokens; the garage uses registration/login. Non-local profiles reject the development signing secret; set a strong `JWT_SECRET`. Still required before production: account recovery, email verification, rate limiting, secure refresh-token cookie handling, account deactivation endpoints, audit events, and full auth/database integration tests.
 
 ## Device and provider safety
 

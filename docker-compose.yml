@@ -16,6 +16,8 @@ services:
       DATABASE_URL: jdbc:postgresql://postgres:5432/voltway
       DATABASE_USERNAME: voltway
       DATABASE_PASSWORD: voltway
+      SPRING_PROFILES_ACTIVE: local
+      JWT_SECRET: ${JWT_SECRET:-local-only-change-this-secret-32-bytes-min}
       REDIS_HOST: redis
       MAP_PROVIDER: demo
       ROUTING_PROVIDER: demo

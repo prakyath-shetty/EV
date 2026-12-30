@@ -5,7 +5,7 @@ Status values: `COMPLETE`, `PARTIALLY COMPLETE`, `SIMULATED`, `REQUIRES API CRED
 | Feature | Module | Status | Backend | Frontend | Database | Tests | External dependency / limitation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Station discovery | Network | PARTIALLY COMPLETE | Station API + seed data | Map-style network view/list | stations, chargers | Pending | Demo coordinates; map tiles/provider not connected |
-| Route energy calculation | Route | PARTIALLY COMPLETE | Haversine estimate, reserve math, cost, stop ranking | Working calculate flow + fallback | None yet | Existing unit tests need Maven run | Explicit straight-line estimate, not road routing |
+| Route energy calculation | Route | PARTIALLY COMPLETE | Haversine estimate, reserve math, cost, stop ranking | Editable coordinate inputs; vehicle-aware estimates | None yet | 2 unit tests pass | Explicit straight-line estimate, no geocoding/road routing |
 | EV vehicle profiles | Vehicle | PARTIALLY COMPLETE | Owner-scoped CRUD with validation | Garage list/add/edit/delete/detail, battery/power fields and account sign-in wired to API | V3/V4 vehicle migrations | Service CRUD/ownership and DTO validation tests pass | Values are user-entered, not verified specs |
 | Battery intelligence | Battery | PARTIALLY COMPLETE | Deterministic route energy math | Battery-aware route form | — | Pending | No live vehicle telemetry |
 | Charging reservation overlap protection | Booking | PARTIALLY COMPLETE | Transaction, row lock, overlap query, idempotency | UI route exists; booking UI pending | bookings + constraints | Pending | Requires integration tests |
@@ -13,7 +13,7 @@ Status values: `COMPLETE`, `PARTIALLY COMPLETE`, `SIMULATED`, `REQUIRES API CRED
 | Virtual charger registration/assignment/configuration | Virtual device | PARTIALLY COMPLETE | CRUD-style management API, profile assignment, activity logs | Management API available; dedicated UI pending | V2 virtual fields, profiles, logs | Pending | Simulated health; no physical device access |
 | OCPP/hardware control | Integration | REQUIRES HARDWARE | Safe unconnected adapter boundary | Profile configuration UI pending | Integration profiles | Pending | No device is accessed or connected; adapter unverified |
 | Payments/invoices/refunds | Billing | REQUIRES API CREDENTIALS | Not yet added | Not yet added | — | — | Gateway credentials and webhook signing required |
-| Authentication/RBAC | Security | PARTIALLY COMPLETE | In-memory Basic auth + BCrypt | Garage sign-in uses Basic credentials | — | Pending | Not persistent accounts; JWT and account lifecycle transition documented |
+| Authentication/RBAC | Security | PARTIALLY COMPLETE | Persistent registration/login, BCrypt, HS256 access tokens, rotating hashed refresh tokens, logout revocation | Garage uses Bearer token registration/login | V5 accounts/refresh tokens | Token tests pass; account/database integration pending | Recovery, verification, rate limiting, secure refresh cookie, and full role admin pending |
 | AI assistant | Assistant | SIMULATED | Not yet added | — | — | — | Rule-based provider planned; no imaginary route answers |
 | Station owner dashboard | Operator | NOT IMPLEMENTED | — | — | — | — | Next product slice |
 | Admin dashboard/audit | Admin | NOT IMPLEMENTED | — | — | — | — | Next product slice |

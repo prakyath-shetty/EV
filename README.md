@@ -41,7 +41,7 @@ npm run dev
 
 The API is exposed at `http://localhost:8080`, Swagger UI at `/swagger-ui.html`, and the frontend at `http://localhost:5173`.
 
-Demo credentials for the local profile are documented in `SECURITY.md`. Change them before any shared deployment.
+Create a local customer account from the garage screen or with `POST /api/v1/auth/register`. Configure `JWT_SECRET` before any non-local deployment.
 
 ## Engineering documents
 

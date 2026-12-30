@@ -2,6 +2,15 @@
 
 Base URL: `/api/v1`.
 
+## Authentication
+
+- `POST /auth/register` accepts email/password (12–128 characters) and creates a persistent CUSTOMER account.
+- `POST /auth/login` issues a 15-minute HS256 access token and a 30-day opaque refresh token.
+- `POST /auth/refresh` rotates and revokes the previous refresh token.
+- `POST /auth/logout` revokes the supplied refresh token.
+
+Send `Authorization: Bearer <accessToken>` to protected APIs. Configure `JWT_SECRET` with at least 32 random bytes outside local development; non-local profiles reject the development default. Refresh tokens are stored as SHA-256 hashes. Production still needs rate limiting, account recovery, email verification, secure refresh-token cookie handling, and operational secret management.
+
 ## `GET /stations`
 
 Returns station cards with coordinates, status, tariff, charger count, and a `demoData` flag. It is public in the local baseline so the console can display the network without credentials.
